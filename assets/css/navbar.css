@@ -1,0 +1,52 @@
+/* ATACJL navbar refinement (V18.10): a lighter, tighter public navbar for both designs.
+   - shorter header, smaller logo tile, bolder links with less spacing
+   - search and colour-theme are matching icon buttons (the theme button shows only an icon)
+   - a hairline groups the tools, the style-switch drops its text label on normal screens */
+body.public-area .site-header .nav{ min-height:68px; gap:clamp(10px,1.6vw,20px); }
+body.public-area .brand{ gap:10px; }
+body.public-area .brand img{ flex:none; width:44px; min-width:44px; height:44px; padding:4px; border-radius:12px; }
+body.public-area .brand small{ margin-top:3px; font-size:.7rem; letter-spacing:.03em; }
+body.public-area .nav nav{ gap:clamp(8px,1vw,14px); align-items:center; }
+body.public-area .site-header .nav nav > a:not(.nav-join){ font-size:.875rem; font-weight:700; letter-spacing:-.003em; padding-block:8px; }
+body.public-area .site-header .nav nav > a[aria-current="page"]{ font-weight:800; }
+body.public-area .nav-join{ display:inline-flex; align-items:center; min-height:38px; padding:0 16px; font-size:.84rem; }
+
+/* Tools: same size, same look, grouped after the links */
+body.public-area .nav nav .nav-search-trigger{ width:36px; height:36px; border-radius:11px; }
+body.public-area .nav nav .nav-search-trigger svg{ width:19px; height:19px; }
+body.public-area .nav nav .nav-search-trigger[data-search-open]{ position:relative; margin-left:8px; }
+body.public-area .nav nav .nav-search-trigger[data-search-open]::before{ content:""; position:absolute; left:-9px; top:8px; bottom:8px; width:1px; background:currentColor; opacity:.22; }
+.nav-theme-trigger .theme-glyph{ display:none; }
+.nav-theme-trigger .theme-glyph-system{ display:block; }
+html[data-theme-preference="light"] .nav-theme-trigger .theme-glyph-light{ display:block; }
+html[data-theme-preference="dark"] .nav-theme-trigger .theme-glyph-dark{ display:block; }
+html[data-theme-preference="light"] .nav-theme-trigger .theme-glyph-system,
+html[data-theme-preference="dark"] .nav-theme-trigger .theme-glyph-system{ display:none; }
+.nav-theme-trigger[hidden], .nav-theme-trigger [hidden]{ display:none !important; }
+
+/* The style switch keeps its text label only where there is room */
+body.public-area .style-switch{ min-height:36px; padding:0 2px; }
+@media (max-width:1499px){ body.public-area .style-switch-text{ display:none; } }
+@media (max-width:1060px){
+  body.public-area .site-header .nav{ min-height:0; }
+  body.public-area .nav nav .nav-search-trigger[data-search-open]{ margin-left:0; }
+  body.public-area .nav nav .nav-search-trigger[data-search-open]::before{ display:none; }
+}
+
+/* Phone menu: links stacked, the three tools in one row, sign-in full width */
+@media (max-width:1060px){
+  body.public-area .nav nav.open{ flex-direction:row; flex-wrap:wrap; justify-content:center; align-items:center; gap:10px; }
+  body.public-area .nav nav.open > a:not(.nav-join){ flex:0 0 100%; display:flex; justify-content:center; text-align:center; }
+  body.public-area .nav nav.open > .nav-join{ flex:0 0 100%; justify-content:center; margin-top:4px; }
+}
+
+/* Colour-theme icon button in the private workspace (same three icons as the public navbar) */
+.theme-toggle-icon .theme-glyph{ display:none; width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
+.theme-toggle-icon .theme-glyph-system{ display:block; }
+html[data-theme-preference="light"] .theme-toggle-icon .theme-glyph-light{ display:block; }
+html[data-theme-preference="dark"] .theme-toggle-icon .theme-glyph-dark{ display:block; }
+html[data-theme-preference="light"] .theme-toggle-icon .theme-glyph-system,
+html[data-theme-preference="dark"] .theme-toggle-icon .theme-glyph-system{ display:none; }
+.topbar-tools{ align-items:center; gap:8px; }
+.topbar-tools .style-switch-text{ display:none; }
+.topbar-tools .style-switch{ min-height:40px; padding:0 2px; }

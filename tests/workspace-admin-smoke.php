@@ -1,0 +1,32 @@
+<?php
+declare(strict_types=1);
+if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
+$root = dirname(__DIR__);
+$read = static fn(string $path): string => is_file($root . '/' . $path) ? (string)file_get_contents($root . '/' . $path) : '';
+$users = $read('admin/users.php');
+$activity = $read('admin/activity.php');
+$common = $read('admin/_common.php');
+$schema = $read('includes/schema.php');
+$pages = $read('admin/pages.php');
+$header = $read('includes/header.php');
+$css = $read('assets/css/workspace-actions.css');
+$js = $read('assets/js/app.js');
+$checks = [];
+$check = static function (string $label, bool $ok) use (&$checks): void { $checks[] = [$label, $ok]; echo ($ok ? '[PASS] ' : '[FAIL] ') . $label . PHP_EOL; };
+$check('admins can edit their own account while role remains locked', str_contains($users, 'Your own account') || str_contains($users, 'locked for your own account') );
+$check('email changes are validated and duplicate addresses are rejected', str_contains($users, "emailField('email')") && str_contains($users, 'already used by another account'));
+$check('changing an email resets verification and sends a new verification link', str_contains($users, "\$fields[]='email_verified=0'") && str_contains($users, 'sendVerificationEmail('));
+$check('bulk actions support account moderation and deletion', str_contains($users, "'activate', 'deactivate', 'ban', 'unban', 'verify', 'unverify', 'delete'") && str_contains($users, 'bulk_delete_confirm'));
+$check('bulk deletion has a second CSRF-protected confirmation POST', str_contains($users, 'bulk_delete_confirm') && str_contains($users, 'csrfField()') && str_contains($users, 'Permanently delete these'));
+$check('current administrator is excluded from bulk and destructive row actions', str_contains($users, 'cannot be included in a bulk action') && str_contains($users, 'cannot delete the administrator account'));
+$check('activity records group only with a real timestamp, same actor and five-minute interval', str_contains($activity, '$gap > 0') && str_contains($activity, '$gap <= 300') && str_contains($activity, '$actorId === $lastGroup'));
+$check('activity groups expand to an ordered list of individual records', str_contains($activity, '<details class="activity-log-group">') && str_contains($activity, '<ol class="activity-group-items">'));
+$check('new admin audit entries receive explicit timestamps when available', str_contains($common, 'created_at) VALUES(?,?,?,?,?,NOW())'));
+$check('schema repair adds nullable activity timestamps without fabricating dates', str_contains($schema, 'ADD COLUMN created_at DATETIME NULL DEFAULT NULL'));
+$check('page editor preloads existing values and marks saved/default content', str_contains($pages, '$stored[$key]') && str_contains($pages, 'Saved content') && str_contains($pages, 'Default text'));
+$check('page editor includes accessible search and persistent save control', str_contains($pages, 'data-page-field-search') && str_contains($pages, 'data-page-editor-form') && str_contains($pages, 'page-editor-savebar'));
+$check('admin/member navigation uses icon-only theme control and readable compact labels', str_contains($header, 'data-theme-icon') && str_contains($css, '[data-theme-label]') && str_contains($css, 'font-weight: 720'));
+$check('bulk user selection and page editor field search have client-side behavior', str_contains($js, 'data-select-all-users') && str_contains($js, 'applyFieldFilter'));
+$failed = count(array_filter($checks, static fn(array $row): bool => !$row[1]));
+echo count($checks) . ' admin workspace checks, ' . $failed . ' failure(s).' . PHP_EOL;
+exit($failed ? 1 : 0);

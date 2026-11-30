@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420" font-family="Arial,sans-serif">
+<rect width="1000" height="420" fill="#fff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333"/></marker></defs>
+<g font-size="15" font-weight="700" text-anchor="middle" fill="#0b1026">
+<rect x="20" y="160" width="140" height="70" rx="10" fill="#e8ecff" stroke="#333"/><text x="90" y="200">Browser</text>
+<rect x="210" y="160" width="150" height="70" rx="10" fill="#fde4e0" stroke="#333"/><text x="285" y="190">.htaccess</text><text x="285" y="210" font-weight="400" font-size="12">routing · headers</text>
+<rect x="410" y="30" width="180" height="70" rx="10" fill="#e8ecff" stroke="#333"/><text x="500" y="60">pages/</text><text x="500" y="80" font-weight="400" font-size="12">public site</text>
+<rect x="410" y="140" width="180" height="70" rx="10" fill="#e8ecff" stroke="#333"/><text x="500" y="170">member/</text><text x="500" y="190" font-weight="400" font-size="12">member space</text>
+<rect x="410" y="250" width="180" height="70" rx="10" fill="#e8ecff" stroke="#333"/><text x="500" y="280">admin/</text><text x="500" y="300" font-weight="400" font-size="12">back office</text>
+<rect x="410" y="350" width="180" height="55" rx="10" fill="#e8ecff" stroke="#333"/><text x="500" y="383">api/ (v1 + search)</text>
+<rect x="650" y="140" width="170" height="70" rx="10" fill="#e3f5e8" stroke="#333"/><text x="735" y="168">includes/</text><text x="735" y="188" font-weight="400" font-size="12">auth · security · mailer</text>
+<rect x="860" y="140" width="120" height="70" rx="10" fill="#fff4cc" stroke="#333"/><text x="920" y="180">MySQL</text>
+<rect x="650" y="260" width="170" height="50" rx="10" fill="#fff4cc" stroke="#333"/><text x="735" y="290">.env (private)</text>
+<rect x="650" y="40" width="170" height="50" rx="10" fill="#f0e6ff" stroke="#333"/><text x="735" y="70">assets/ css js fonts</text>
+</g>
+<g stroke="#333" stroke-width="2" fill="none" marker-end="url(#a)">
+<path d="M160 195H208"/><path d="M360 195C390 195 385 65 408 65"/><path d="M360 195H408"/><path d="M360 195C390 195 385 285 408 285"/>
+<path d="M590 65C620 65 625 165 648 165"/><path d="M590 175H648"/><path d="M590 285C620 285 625 195 648 195"/><path d="M820 175H858"/><path d="M735 260V212"/><path d="M590 378C630 378 640 210 648 205"/>
+</g></svg>

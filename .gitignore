@@ -1,0 +1,22 @@
+# Secrets - NEVER commit
+.env
+.env.*
+!.env.example
+
+# Runtime / private data
+/storage/*
+!/storage/.gitkeep
+!/storage/.htaccess
+*.sql.gz
+*.zip
+/database/*DUMP*.sql
+/database/*CLEAN*.sql
+
+# Tooling / OS
+/node_modules/
+/vendor/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log

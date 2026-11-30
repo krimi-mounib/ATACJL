@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /member/
+Disallow: /storage/
+Disallow: /scripts/
+
+Sitemap: https://atacjl.xo.je/sitemap.xml

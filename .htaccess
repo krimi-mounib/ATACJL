@@ -1,0 +1,148 @@
+Options -Indexes
+DirectoryIndex index.php
+ErrorDocument 404 /pages/404.php
+
+# Compression for text assets.
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript application/json application/xml application/rss+xml image/svg+xml
+</IfModule>
+
+# Browser caching. CSS/JS URLs carry a ?v= number, so bump it in header.php/footer.php when you change them.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 30 days"
+  ExpiresByType application/javascript "access plus 30 days"
+  ExpiresByType text/javascript "access plus 30 days"
+  ExpiresByType image/png "access plus 90 days"
+  ExpiresByType image/svg+xml "access plus 90 days"
+  ExpiresByType image/webp "access plus 90 days"
+  ExpiresByType font/woff2 "access plus 365 days"
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
+<FilesMatch "^\.env|^composer\.(json|lock)$">
+  Require all denied
+</FilesMatch>
+
+# Documentation, dumps and logs must never be downloadable.
+<FilesMatch "\.(md|sql|log|sh|bak|ini|dist|example)$">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Never expose private configuration, storage, or SQL installer files.
+  RewriteRule ^\.env(?:$|/) - [F,L,NC]
+  RewriteRule ^storage/ - [F,L]
+  RewriteRule ^tests/ - [F,L]
+  RewriteRule ^scripts/ - [F,L]
+  RewriteRule ^database/ - [F,L]
+  RewriteRule ^docs/ - [F,L]
+
+  # Canonical sitemap URL.
+  RewriteRule ^sitemap\.xml$ pages/sitemap.php [L,QSA,NC]
+
+  # Old API URLs remain valid; new code uses /api/... routes.
+  RewriteRule ^search-suggest\.php$ api/search-suggest.php [L,QSA,NC]
+  RewriteRule ^api/search-suggest/?$ api/search-suggest.php [L,QSA,NC]
+
+  # Retired language-switch/detection URLs now lead to the English-only site.
+  RewriteRule ^(?:set-language/?|actions/set-language\.php|lang\.php|language-detect\.php|api/language-detect(?:\.php|/?)?)$ /welcome [R=301,L,NC]
+
+  # Session/lifecycle actions.
+  RewriteRule ^logout/?$ actions/logout.php [L,QSA,NC]
+  RewriteRule ^logout\.php$ actions/logout.php [L,QSA,NC]
+
+  # Redirect old public .php GET addresses to their permanent clean URLs.
+  # POST requests are internally routed below so legacy form submissions survive.
+  RewriteCond %{REQUEST_METHOD} !POST
+  RewriteCond %{THE_REQUEST} \s/+index\.php(?:[?\s]|$) [NC]
+  RewriteRule ^index\.php$ /welcome [R=301,L,NE]
+
+  RewriteCond %{REQUEST_METHOD} !POST
+  RewriteCond %{THE_REQUEST} \s/+about\.php(?:[?\s]|$) [NC]
+  RewriteRule ^about\.php$ /about-atacjl [R=301,L,NE]
+  RewriteCond %{REQUEST_METHOD} !POST
+  RewriteCond %{THE_REQUEST} \s/+projects\.php(?:[?\s]|$) [NC]
+  RewriteRule ^projects\.php$ /our-projects [R=301,L,NE]
+  RewriteCond %{REQUEST_METHOD} !POST
+  RewriteCond %{THE_REQUEST} \s/+news\.php(?:[?\s]|$) [NC]
+  RewriteRule ^news\.php$ /latest-news [R=301,L,NE]
+  RewriteCond %{REQUEST_METHOD} !POST
+  RewriteCond %{THE_REQUEST} \s/+events\.php(?:[?\s]|$) [NC]
+  RewriteRule ^events\.php$ /upcoming-events [R=301,L,NE]
+  RewriteCond %{REQUEST_METHOD} !POST
+  RewriteCond %{THE_REQUEST} \s/+gallery\.php(?:[?\s]|$) [NC]
+  RewriteRule ^gallery\.php$ /photo-gallery [R=301,L,NE]
+  RewriteCond %{REQUEST_METHOD} !POST
+  RewriteCond %{THE_REQUEST} \s/+contact\.php(?:[?\s]|$) [NC]
+  RewriteRule ^contact\.php$ /contact-us [R=301,L,NE]
+  RewriteCond %{REQUEST_METHOD} !POST
+  RewriteCond %{THE_REQUEST} \s/+membership\.php(?:[?\s]|$) [NC]
+  RewriteRule ^membership\.php$ /become-a-member [R=301,L,NE]
+  RewriteCond %{REQUEST_METHOD} !POST
+  RewriteCond %{THE_REQUEST} \s/+volunteer\.php(?:[?\s]|$) [NC]
+  RewriteRule ^volunteer\.php$ /volunteer [R=301,L,NE]
+  RewriteCond %{REQUEST_METHOD} !POST
+  RewriteCond %{THE_REQUEST} \s/+login\.php(?:[?\s]|$) [NC]
+  RewriteRule ^login\.php$ /sign-in [R=301,L,NE]
+  RewriteCond %{REQUEST_METHOD} !POST
+  RewriteCond %{THE_REQUEST} \s/+register\.php(?:[?\s]|$) [NC]
+  RewriteRule ^register\.php$ /create-account [R=301,L,NE]
+  RewriteCond %{REQUEST_METHOD} !POST
+  RewriteCond %{THE_REQUEST} \s/+search\.php(?:[?\s]|$) [NC]
+  RewriteRule ^search\.php$ /search [R=301,L,NE]
+  RewriteCond %{REQUEST_METHOD} !POST
+  RewriteCond %{THE_REQUEST} \s/+project-detail\.php(?:[?\s]|$) [NC]
+  RewriteRule ^project-detail\.php$ /project [R=301,L,NE]
+  RewriteCond %{REQUEST_METHOD} !POST
+  RewriteCond %{THE_REQUEST} \s/+article\.php(?:[?\s]|$) [NC]
+  RewriteRule ^article\.php$ /story [R=301,L,NE]
+  RewriteCond %{REQUEST_METHOD} !POST
+  RewriteCond %{THE_REQUEST} \s/+event-detail\.php(?:[?\s]|$) [NC]
+  RewriteRule ^event-detail\.php$ /event [R=301,L,NE]
+  RewriteCond %{REQUEST_METHOD} !POST
+  RewriteCond %{THE_REQUEST} \s/+sitemap\.php(?:[?\s]|$) [NC]
+  RewriteRule ^sitemap\.php$ /sitemap.xml [R=301,L,NE]
+
+  # Legacy POSTs to old root-level controllers are internally routed to pages/.
+  RewriteCond %{REQUEST_METHOD} POST
+  RewriteRule ^(about|article|contact|event-detail|events|gallery|login|membership|news|project-detail|projects|register|search|volunteer)\.php$ pages/$1.php [L,QSA,NC]
+
+  # Friendly public routes -> organized page controllers.
+  RewriteRule ^$ index.php [L]
+  RewriteRule ^welcome/?$ index.php [L,QSA,NC]
+  RewriteRule ^about-atacjl/?$ pages/about.php [L,QSA,NC]
+  RewriteRule ^our-projects/?$ pages/projects.php [L,QSA,NC]
+  RewriteRule ^latest-news/?$ pages/news.php [L,QSA,NC]
+  RewriteRule ^upcoming-events/?$ pages/events.php [L,QSA,NC]
+  RewriteRule ^photo-gallery/?$ pages/gallery.php [L,QSA,NC]
+  RewriteRule ^contact-us/?$ pages/contact.php [L,QSA,NC]
+  RewriteRule ^become-a-member/?$ pages/membership.php [L,QSA,NC]
+  RewriteRule ^volunteer/?$ pages/volunteer.php [L,QSA,NC]
+  RewriteRule ^sign-in/?$ pages/login.php [L,QSA,NC]
+  RewriteRule ^create-account/?$ pages/register.php [L,QSA,NC]
+  RewriteRule ^search/?$ pages/search.php [L,QSA,NC]
+  RewriteRule ^forgot-password/?$ pages/forgot-password.php [L,QSA,NC]
+  RewriteRule ^reset-password/?$ pages/reset-password.php [L,QSA,NC]
+  RewriteRule ^verify-email/?$ pages/verify-email.php [L,QSA,NC]
+  RewriteRule ^resend-verification/?$ pages/resend-verification.php [L,QSA,NC]
+  RewriteRule ^privacy/?$ pages/privacy.php [L,QSA,NC]
+  RewriteRule ^terms/?$ pages/terms.php [L,QSA,NC]
+  RewriteRule ^feed\.xml$ pages/feed.php [L,QSA,NC]
+  RewriteRule ^event\.ics$ pages/event-ics.php [L,QSA,NC]
+  RewriteRule ^project/?$ pages/project-detail.php [L,QSA,NC]
+  RewriteRule ^story/?$ pages/article.php [L,QSA,NC]
+  RewriteRule ^event/?$ pages/event-detail.php [L,QSA,NC]
+  RewriteRule ^api/v1/?$ api/v1/index.php?route= [QSA,L,NC]
+  RewriteRule ^api/v1/(?!index\.php$)(.+)$ api/v1/index.php?route=$1 [QSA,L,NC]
+</IfModule>

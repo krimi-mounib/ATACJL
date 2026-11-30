@@ -1,0 +1,651 @@
+/* ATACJL private workspace — NEW DESIGN (V18.10.5)
+   The admin panel and member space in the same "cartoon" language as the public site: warm paper, deep navy ink,
+   Tunisian red as the main accent, outlined cards with small hard shadows, bold type, buttons that press down.
+   Every rule is scoped to html[data-style="cartoon"], so the classic workspace is untouched when the classic style is chosen.
+   Text pairs are >= 4.5:1 (WCAG AA) in light and dark. Delete this file to return to the classic workspace only. */
+/* ============ 0. Tokens ============ */
+html[data-style="cartoon"] body.admin-area,
+html[data-style="cartoon"] body.member-area{
+  --yh-paper:#FBF6EC; --yh-paper-2:#F5EEE0; --yh-card:#FFFFFF;
+  --yh-ink:#0D1B3D; --yh-ink-soft:#4A5670;
+  --yh-tomato:#D7130E; --yh-red-ink:#C4110C; --yh-azure:#062F92;
+  --yh-sun:#CFDCFB; --yh-mint:#F9D3CD; --yh-ok:#CFEBD8; --yh-ok-ink:#145A32;
+  --yh-shadow:#0D1B3D; --yh-sidebar:#0D1B3D; --yh-focus:#062F92;
+  --yh-r:12px; --yh-r-lg:18px;
+  --page-bg:var(--yh-paper); --surface:var(--yh-card); --surface-muted:var(--yh-paper-2);
+  --text-main:var(--yh-ink); --text-muted:var(--yh-ink-soft);
+  --border-color:var(--yh-ink); --line:var(--yh-ink);
+  --brand:var(--yh-ink); --coral:var(--yh-tomato); --sidebar-bg:var(--yh-sidebar);
+  --workspace-border:color-mix(in srgb,var(--yh-ink) 22%,transparent);
+  --workspace-line:color-mix(in srgb,var(--yh-ink) 22%,transparent);
+  --workspace-soft:var(--yh-paper-2); --workspace-shadow:4px 4px 0 var(--yh-shadow);
+  --shadow-sm:2px 2px 0 var(--yh-shadow); --shadow-md:4px 4px 0 var(--yh-shadow); --shadow-lg:6px 6px 0 var(--yh-shadow);
+  --radius-sm:8px; --radius-md:12px; --radius-lg:18px; --radius-xl:22px;
+  background:var(--yh-paper); color:var(--yh-ink);
+}
+html[data-style="cartoon"][data-theme="dark"] body.admin-area,
+html[data-style="cartoon"][data-theme="dark"] body.member-area{
+  --yh-paper:#0B1226; --yh-paper-2:#111B36; --yh-card:#142040;
+  --yh-ink:#F4F1EA; --yh-ink-soft:#C3CBDD;
+  --yh-tomato:#D92D24; --yh-red-ink:#FF7A66; --yh-azure:#4C6FE8;
+  --yh-sun:#9FB4F5; --yh-mint:#F2B8AE; --yh-ok:#1F4D39; --yh-ok-ink:#A8E0C0;
+  --yh-shadow:#000; --yh-sidebar:#060B18; --yh-focus:#9FB4F5;
+}
+/* ============ 1. Sidebar ============ */
+html[data-style="cartoon"] body.admin-area .app-sidebar,
+html[data-style="cartoon"] body.member-area .app-sidebar{ background:var(--yh-sidebar); border-right:2px solid var(--yh-ink); box-shadow:none; color:#F4F1EA; }
+html[data-style="cartoon"][data-theme="dark"] body.admin-area .app-sidebar,
+html[data-style="cartoon"][data-theme="dark"] body.member-area .app-sidebar{ border-right-color:rgba(244,241,234,.3); }
+html[data-style="cartoon"] body.admin-area .app-brand,
+html[data-style="cartoon"] body.member-area .app-brand{ border-bottom:2px solid rgba(244,241,234,.22); }
+html[data-style="cartoon"] body.admin-area .app-brand strong,
+html[data-style="cartoon"] body.member-area .app-brand strong,
+html[data-style="cartoon"] body.admin-area .sidebar-user strong,
+html[data-style="cartoon"] body.member-area .sidebar-user strong{ color:#fff; font-weight:800; }
+html[data-style="cartoon"] body.admin-area .app-brand small,
+html[data-style="cartoon"] body.member-area .app-brand small,
+html[data-style="cartoon"] body.admin-area .sidebar-user small,
+html[data-style="cartoon"] body.member-area .sidebar-user small{ color:rgba(244,241,234,.72); font-weight:700; }
+html[data-style="cartoon"] body.admin-area .app-brand-mark,
+html[data-style="cartoon"] body.member-area .app-brand-mark{ background:var(--yh-tomato); color:#fff; border:2px solid #F4F1EA; border-radius:11px; box-shadow:2px 2px 0 rgba(0,0,0,.35); }
+html[data-style="cartoon"] body.admin-area .sidebar-label,
+html[data-style="cartoon"] body.member-area .sidebar-label{ color:rgba(244,241,234,.66); font-size:.72rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; }
+html[data-style="cartoon"] body.admin-area .sidebar-link,
+html[data-style="cartoon"] body.member-area .sidebar-link{ color:rgba(244,241,234,.92); font-weight:700; border:2px solid transparent; border-radius:12px; transition:background-color .15s ease, color .15s ease; }
+html[data-style="cartoon"] body.admin-area .sidebar-link:hover,
+html[data-style="cartoon"] body.member-area .sidebar-link:hover{ transform:none; background:rgba(244,241,234,.1); color:#fff; }
+html[data-style="cartoon"] body.admin-area .sidebar-link.is-active,
+html[data-style="cartoon"] body.member-area .sidebar-link.is-active{ background:#FBF6EC; color:#0D1B3D; border-color:#FBF6EC; box-shadow:3px 3px 0 var(--yh-tomato); font-weight:800; }
+html[data-style="cartoon"] body.admin-area .sidebar-link.is-active .nav-glyph,
+html[data-style="cartoon"] body.member-area .sidebar-link.is-active .nav-glyph{ color:#0D1B3D; background:transparent; }
+html[data-style="cartoon"] body.admin-area .sidebar-nav-group,
+html[data-style="cartoon"] body.member-area .sidebar-nav-group{ background:rgba(244,241,234,.05); border:2px solid rgba(244,241,234,.26); border-radius:14px; box-shadow:none; }
+html[data-style="cartoon"] body.admin-area .sidebar-nav-group > summary,
+html[data-style="cartoon"] body.member-area .sidebar-nav-group > summary{ color:#fff; font-weight:800; }
+html[data-style="cartoon"] body.admin-area .sidebar-nav-group[open] > summary,
+html[data-style="cartoon"] body.member-area .sidebar-nav-group[open] > summary{ border-bottom:1px solid rgba(244,241,234,.18); }
+html[data-style="cartoon"] body.admin-area .sidebar-avatar,
+html[data-style="cartoon"] body.member-area .sidebar-avatar{ background:var(--yh-sun); color:#0D1B3D; border:2px solid #F4F1EA; border-radius:50%; font-weight:800; }
+/* ============ 2. Top bar ============ */
+html[data-style="cartoon"] body.admin-area .workspace-topbar,
+html[data-style="cartoon"] body.member-area .workspace-topbar{ background:var(--yh-paper); border-bottom:2px solid var(--yh-ink); box-shadow:none; backdrop-filter:none; }
+html[data-style="cartoon"] body.admin-area .workspace-brand,
+html[data-style="cartoon"] body.member-area .workspace-brand{ display:inline-block; padding:3px 10px; background:var(--yh-sun); color:#0D1B3D; border:2px solid var(--yh-ink); border-radius:8px; font-weight:800; letter-spacing:.02em; transform:rotate(-1.5deg); }
+html[data-style="cartoon"] body.admin-area .workspace-breadcrumb strong,
+html[data-style="cartoon"] body.member-area .workspace-breadcrumb strong{ color:var(--yh-ink); font-weight:800; }
+html[data-style="cartoon"] body.admin-area .workspace-divider,
+html[data-style="cartoon"] body.member-area .workspace-divider{ color:var(--yh-ink-soft); }
+html[data-style="cartoon"] body.admin-area .sidebar-toggle,
+html[data-style="cartoon"] body.member-area .sidebar-toggle,
+html[data-style="cartoon"] body.admin-area .workspace-search-trigger,
+html[data-style="cartoon"] body.member-area .workspace-search-trigger,
+html[data-style="cartoon"] body.admin-area .workspace-topbar .theme-toggle,
+html[data-style="cartoon"] body.member-area .workspace-topbar .theme-toggle{
+  background:var(--yh-card); color:var(--yh-ink); border:2px solid var(--yh-ink); border-radius:999px; box-shadow:none;
+  transition:background-color .15s ease, color .15s ease;
+}
+html[data-style="cartoon"] body.admin-area .sidebar-toggle:hover,
+html[data-style="cartoon"] body.member-area .sidebar-toggle:hover,
+html[data-style="cartoon"] body.admin-area .workspace-search-trigger:hover,
+html[data-style="cartoon"] body.member-area .workspace-search-trigger:hover,
+html[data-style="cartoon"] body.admin-area .workspace-topbar .theme-toggle:hover,
+html[data-style="cartoon"] body.member-area .workspace-topbar .theme-toggle:hover{ background:var(--yh-sun); color:#0D1B3D; border-color:var(--yh-ink); transform:none; }
+html[data-style="cartoon"] body.admin-area .workspace-search-trigger svg,
+html[data-style="cartoon"] body.member-area .workspace-search-trigger svg{ color:inherit; }
+html[data-style="cartoon"] body.admin-area .topbar-user,
+html[data-style="cartoon"] body.member-area .topbar-user{ color:var(--yh-ink); font-weight:700; }
+html[data-style="cartoon"] body.admin-area .topbar-user .sidebar-avatar,
+html[data-style="cartoon"] body.member-area .topbar-user .sidebar-avatar{ border-color:var(--yh-ink); }
+html[data-style="cartoon"] body.admin-area .text-action,
+html[data-style="cartoon"] body.member-area .text-action{ color:var(--yh-ink); font-weight:800; border:2px solid var(--yh-ink); border-radius:10px; background:var(--yh-card); padding:7px 13px; box-shadow:2px 2px 0 var(--yh-shadow); transition:transform .12s ease, box-shadow .12s ease, background-color .15s ease; }
+html[data-style="cartoon"] body.admin-area .text-action:hover,
+html[data-style="cartoon"] body.member-area .text-action:hover{ background:var(--yh-tomato); color:#fff; transform:translate3d(2px,2px,0); box-shadow:0 0 0 var(--yh-shadow); }
+html[data-style="cartoon"] body.admin-area .topbar-tools .style-switch,
+html[data-style="cartoon"] body.member-area .topbar-tools .style-switch{ min-height:38px; }
+html[data-style="cartoon"] body.admin-area .topbar-tools .style-switch-text,
+html[data-style="cartoon"] body.member-area .topbar-tools .style-switch-text{ display:none; }
+/* ============ 3. Page canvas and headers ============ */
+html[data-style="cartoon"] body.admin-area .admin-main,
+html[data-style="cartoon"] body.member-area .admin-main,
+html[data-style="cartoon"] body.admin-area .member-main,
+html[data-style="cartoon"] body.member-area .member-main{ background:var(--yh-paper); }
+html[data-style="cartoon"] body.admin-area .admin-welcome,
+html[data-style="cartoon"] body.member-area .admin-welcome,
+html[data-style="cartoon"] body.admin-area .portal-page-heading,
+html[data-style="cartoon"] body.member-area .portal-page-heading,
+html[data-style="cartoon"] body.admin-area .member-dashboard-hero,
+html[data-style="cartoon"] body.member-area .member-dashboard-hero,
+html[data-style="cartoon"] body.admin-area .section-head,
+html[data-style="cartoon"] body.member-area .section-head{
+  position:relative; background:var(--yh-card); color:var(--yh-ink); border:2px solid var(--yh-ink); border-radius:var(--yh-r-lg);
+  box-shadow:6px 6px 0 var(--yh-shadow);
+}
+html[data-style="cartoon"] body.admin-area .admin-welcome::after,
+html[data-style="cartoon"] body.member-area .admin-welcome::after,
+html[data-style="cartoon"] body.admin-area .portal-page-heading::after,
+html[data-style="cartoon"] body.member-area .portal-page-heading::after,
+html[data-style="cartoon"] body.admin-area .member-dashboard-hero::after,
+html[data-style="cartoon"] body.member-area .member-dashboard-hero::after{
+  content:""; position:absolute; top:-14px; right:28px; width:38px; height:38px; border:2px solid var(--yh-ink); border-radius:50%;
+  background:var(--yh-tomato); pointer-events:none;
+}
+html[data-style="cartoon"] body.admin-area .admin-welcome h1,
+html[data-style="cartoon"] body.member-area .admin-welcome h1,
+html[data-style="cartoon"] body.admin-area .portal-page-heading h1,
+html[data-style="cartoon"] body.member-area .portal-page-heading h1,
+html[data-style="cartoon"] body.admin-area .member-dashboard-hero h1,
+html[data-style="cartoon"] body.member-area .member-dashboard-hero h1,
+html[data-style="cartoon"] body.admin-area .section-title,
+html[data-style="cartoon"] body.member-area .section-title,
+html[data-style="cartoon"] body.admin-area .section-head h1,
+html[data-style="cartoon"] body.member-area .section-head h1{
+  color:var(--yh-ink); font-family:"Manrope","DM Sans",Arial,sans-serif; font-weight:800; letter-spacing:-.035em;
+}
+html[data-style="cartoon"] body.admin-area .admin-welcome .copy,
+html[data-style="cartoon"] body.member-area .admin-welcome .copy,
+html[data-style="cartoon"] body.admin-area .member-dashboard-hero .copy,
+html[data-style="cartoon"] body.member-area .member-dashboard-hero .copy,
+html[data-style="cartoon"] body.admin-area .portal-page-heading p,
+html[data-style="cartoon"] body.member-area .portal-page-heading p,
+html[data-style="cartoon"] body.admin-area .section-head .copy,
+html[data-style="cartoon"] body.member-area .section-head .copy{ color:var(--yh-ink-soft); }
+html[data-style="cartoon"] body.admin-area .eyebrow,
+html[data-style="cartoon"] body.member-area .eyebrow{
+  display:inline-block; width:fit-content; padding:4px 12px; background:var(--yh-sun); color:#0D1B3D; border:2px solid var(--yh-ink);
+  border-radius:999px; font-size:.78rem; font-weight:800; letter-spacing:0; text-transform:none; transform:rotate(-1deg);
+}
+html[data-style="cartoon"] body.admin-area .eyebrow::first-letter,
+html[data-style="cartoon"] body.member-area .eyebrow::first-letter{ text-transform:uppercase; }
+html[data-style="cartoon"] body.admin-area h2,
+html[data-style="cartoon"] body.member-area h2,
+html[data-style="cartoon"] body.admin-area h3,
+html[data-style="cartoon"] body.member-area h3{ color:var(--yh-ink); font-family:"Manrope","DM Sans",Arial,sans-serif; font-weight:800; letter-spacing:-.025em; }
+html[data-style="cartoon"] body.admin-area .copy,
+html[data-style="cartoon"] body.member-area .copy,
+html[data-style="cartoon"] body.admin-area .muted,
+html[data-style="cartoon"] body.member-area .muted,
+html[data-style="cartoon"] body.admin-area .help,
+html[data-style="cartoon"] body.member-area .help,
+html[data-style="cartoon"] body.admin-area small,
+html[data-style="cartoon"] body.member-area small{ color:var(--yh-ink-soft); }
+/* ============ 4. Cards and panels ============ */
+html[data-style="cartoon"] body.admin-area .admin-panel,
+html[data-style="cartoon"] body.member-area .admin-panel,
+html[data-style="cartoon"] body.admin-area .table-wrap,
+html[data-style="cartoon"] body.member-area .table-wrap,
+html[data-style="cartoon"] body.admin-area .card,
+html[data-style="cartoon"] body.member-area .card,
+html[data-style="cartoon"] body.admin-area .feature,
+html[data-style="cartoon"] body.member-area .feature,
+html[data-style="cartoon"] body.admin-area .form-shell,
+html[data-style="cartoon"] body.member-area .form-shell,
+html[data-style="cartoon"] body.admin-area .gm-panel,
+html[data-style="cartoon"] body.member-area .gm-panel,
+html[data-style="cartoon"] body.admin-area .dash-card,
+html[data-style="cartoon"] body.member-area .dash-card,
+html[data-style="cartoon"] body.admin-area .member-quick-link,
+html[data-style="cartoon"] body.member-area .member-quick-link,
+html[data-style="cartoon"] body.admin-area .member-account-summary,
+html[data-style="cartoon"] body.member-area .member-account-summary,
+html[data-style="cartoon"] body.admin-area .member-profile-content,
+html[data-style="cartoon"] body.member-area .member-profile-content,
+html[data-style="cartoon"] body.admin-area .member-profile-history,
+html[data-style="cartoon"] body.member-area .member-profile-history,
+html[data-style="cartoon"] body.admin-area .users-editor-shell,
+html[data-style="cartoon"] body.member-area .users-editor-shell,
+html[data-style="cartoon"] body.admin-area .bulk-users-toolbar,
+html[data-style="cartoon"] body.member-area .bulk-users-toolbar,
+html[data-style="cartoon"] body.admin-area .bulk-delete-confirmation,
+html[data-style="cartoon"] body.member-area .bulk-delete-confirmation,
+html[data-style="cartoon"] body.admin-area .workspace-editor-disclosure,
+html[data-style="cartoon"] body.member-area .workspace-editor-disclosure,
+html[data-style="cartoon"] body.admin-area .workspace-optional-section,
+html[data-style="cartoon"] body.member-area .workspace-optional-section,
+html[data-style="cartoon"] body.admin-area .page-editor-field,
+html[data-style="cartoon"] body.member-area .page-editor-field,
+html[data-style="cartoon"] body.admin-area .page-editor-note,
+html[data-style="cartoon"] body.member-area .page-editor-note,
+html[data-style="cartoon"] body.admin-area .page-editor-savebar,
+html[data-style="cartoon"] body.member-area .page-editor-savebar,
+html[data-style="cartoon"] body.admin-area .activity-log-group,
+html[data-style="cartoon"] body.member-area .activity-log-group,
+html[data-style="cartoon"] body.admin-area .activity-log-entry,
+html[data-style="cartoon"] body.member-area .activity-log-entry,
+html[data-style="cartoon"] body.admin-area .workspace-list-count,
+html[data-style="cartoon"] body.member-area .workspace-list-count,
+html[data-style="cartoon"] body.admin-area .user-more-actions-menu,
+html[data-style="cartoon"] body.member-area .user-more-actions-menu,
+html[data-style="cartoon"] body.admin-area .member-event-card,
+html[data-style="cartoon"] body.member-area .member-event-card,
+html[data-style="cartoon"] body.admin-area .member-dashboard-identity,
+html[data-style="cartoon"] body.member-area .member-dashboard-identity{
+  background:var(--yh-card); color:var(--yh-ink); border:2px solid var(--yh-ink); border-radius:var(--yh-r-lg); box-shadow:4px 4px 0 var(--yh-shadow);
+}
+html[data-style="cartoon"] body.admin-area .table-wrap,
+html[data-style="cartoon"] body.member-area .table-wrap{ overflow:hidden; overflow-x:auto; }
+html[data-style="cartoon"] body.admin-area .activity-log-entry,
+html[data-style="cartoon"] body.member-area .activity-log-entry,
+html[data-style="cartoon"] body.admin-area .page-editor-field,
+html[data-style="cartoon"] body.member-area .page-editor-field,
+html[data-style="cartoon"] body.admin-area .bulk-delete-confirmation li,
+html[data-style="cartoon"] body.member-area .bulk-delete-confirmation li,
+html[data-style="cartoon"] body.admin-area .workspace-list-count,
+html[data-style="cartoon"] body.member-area .workspace-list-count{ box-shadow:none; border-radius:12px; }
+html[data-style="cartoon"] body.admin-area .workspace-list-count,
+html[data-style="cartoon"] body.member-area .workspace-list-count,
+html[data-style="cartoon"] body.admin-area .activity-group-badge,
+html[data-style="cartoon"] body.member-area .activity-group-badge{ background:var(--yh-sun); color:#0D1B3D; border:2px solid var(--yh-ink); border-radius:999px; font-weight:800; }
+html[data-style="cartoon"] body.admin-area .page-editor-savebar,
+html[data-style="cartoon"] body.member-area .page-editor-savebar{ box-shadow:0 -2px 0 var(--yh-ink), 4px 4px 0 var(--yh-shadow); background:var(--yh-card); }
+html[data-style="cartoon"] body.admin-area .dash-card,
+html[data-style="cartoon"] body.member-area .dash-card,
+html[data-style="cartoon"] body.admin-area .member-quick-link,
+html[data-style="cartoon"] body.member-area .member-quick-link{ transition:transform .12s ease, box-shadow .12s ease; text-decoration:none; }
+html[data-style="cartoon"] body.admin-area .dash-card:hover,
+html[data-style="cartoon"] body.member-area .dash-card:hover,
+html[data-style="cartoon"] body.admin-area .member-quick-link:hover,
+html[data-style="cartoon"] body.member-area .member-quick-link:hover{ transform:translate3d(2px,2px,0); box-shadow:2px 2px 0 var(--yh-shadow); border-color:var(--yh-ink); }
+html[data-style="cartoon"] body.admin-area .dash-icon,
+html[data-style="cartoon"] body.member-area .dash-icon,
+html[data-style="cartoon"] body.admin-area .member-quick-link-icon,
+html[data-style="cartoon"] body.member-area .member-quick-link-icon,
+html[data-style="cartoon"] body.admin-area .content-stat-icon,
+html[data-style="cartoon"] body.member-area .content-stat-icon,
+html[data-style="cartoon"] body.admin-area .empty-icon,
+html[data-style="cartoon"] body.member-area .empty-icon,
+html[data-style="cartoon"] body.admin-area .attention-avatar,
+html[data-style="cartoon"] body.member-area .attention-avatar,
+html[data-style="cartoon"] body.admin-area .mini-action,
+html[data-style="cartoon"] body.member-area .mini-action,
+html[data-style="cartoon"] body.admin-area .member-summary-avatar,
+html[data-style="cartoon"] body.member-area .member-summary-avatar,
+html[data-style="cartoon"] body.admin-area .member-dashboard-avatar,
+html[data-style="cartoon"] body.member-area .member-dashboard-avatar{
+  background:var(--yh-sun); color:#0D1B3D; border:2px solid var(--yh-ink); border-radius:11px;
+}
+html[data-style="cartoon"] body.admin-area .attention-avatar,
+html[data-style="cartoon"] body.member-area .attention-avatar,
+html[data-style="cartoon"] body.admin-area .member-summary-avatar,
+html[data-style="cartoon"] body.member-area .member-summary-avatar,
+html[data-style="cartoon"] body.admin-area .member-dashboard-avatar,
+html[data-style="cartoon"] body.member-area .member-dashboard-avatar,
+html[data-style="cartoon"] body.admin-area .member-directory-initials,
+html[data-style="cartoon"] body.member-area .member-directory-initials{ border-radius:50%; font-weight:800; }
+html[data-style="cartoon"] body.admin-area .dash-card:nth-child(2) .dash-icon,
+html[data-style="cartoon"] body.member-area .dash-card:nth-child(2) .dash-icon,
+html[data-style="cartoon"] body.admin-area .member-quick-link:nth-child(2) .member-quick-link-icon,
+html[data-style="cartoon"] body.member-area .member-quick-link:nth-child(2) .member-quick-link-icon{ background:var(--yh-mint); }
+html[data-style="cartoon"] body.admin-area .dash-card:nth-child(3) .dash-icon,
+html[data-style="cartoon"] body.member-area .dash-card:nth-child(3) .dash-icon,
+html[data-style="cartoon"] body.admin-area .member-quick-link:nth-child(3) .member-quick-link-icon,
+html[data-style="cartoon"] body.member-area .member-quick-link:nth-child(3) .member-quick-link-icon{ background:var(--yh-tomato); color:#fff; }
+html[data-style="cartoon"] body.admin-area .dash-card:nth-child(4) .dash-icon,
+html[data-style="cartoon"] body.member-area .dash-card:nth-child(4) .dash-icon,
+html[data-style="cartoon"] body.admin-area .member-quick-link:nth-child(4) .member-quick-link-icon,
+html[data-style="cartoon"] body.member-area .member-quick-link:nth-child(4) .member-quick-link-icon{ background:var(--yh-ok); color:var(--yh-ok-ink); }
+html[data-style="cartoon"] body.admin-area .dash-card strong,
+html[data-style="cartoon"] body.member-area .dash-card strong{ font-family:"Manrope","DM Sans",Arial,sans-serif; font-weight:800; color:var(--yh-ink); }
+html[data-style="cartoon"] body.admin-area .dash-card small,
+html[data-style="cartoon"] body.member-area .dash-card small{ color:var(--yh-ink-soft); font-weight:700; }
+html[data-style="cartoon"] body.admin-area .metric-foot,
+html[data-style="cartoon"] body.member-area .metric-foot{ color:var(--yh-red-ink); font-weight:800; }
+html[data-style="cartoon"] body.admin-area .mini-action,
+html[data-style="cartoon"] body.member-area .mini-action{ transition:background-color .15s ease; }
+html[data-style="cartoon"] body.admin-area .mini-action:hover,
+html[data-style="cartoon"] body.member-area .mini-action:hover{ background:var(--yh-tomato); color:#fff; }
+/* ============ 5. Tables ============ */
+html[data-style="cartoon"] body.admin-area table,
+html[data-style="cartoon"] body.member-area table{ color:var(--yh-ink); }
+html[data-style="cartoon"] body.admin-area th,
+html[data-style="cartoon"] body.member-area th{ background:var(--yh-paper-2); color:var(--yh-ink); font-weight:800; border-bottom:2px solid var(--yh-ink); }
+html[data-style="cartoon"] body.admin-area td,
+html[data-style="cartoon"] body.member-area td{ color:var(--yh-ink); border-bottom:1px solid color-mix(in srgb,var(--yh-ink) 18%,transparent); }
+html[data-style="cartoon"] body.admin-area tbody tr:hover td,
+html[data-style="cartoon"] body.member-area tbody tr:hover td{ background:color-mix(in srgb,var(--yh-ink) 4%,transparent); }
+html[data-style="cartoon"] body.admin-area td a,
+html[data-style="cartoon"] body.member-area td a{ color:var(--yh-ink); font-weight:700; }
+html[data-style="cartoon"] body.admin-area .user-identity strong,
+html[data-style="cartoon"] body.member-area .user-identity strong,
+html[data-style="cartoon"] body.admin-area td strong,
+html[data-style="cartoon"] body.member-area td strong{ color:var(--yh-ink); font-weight:800; }
+/* ============ 6. Buttons and links ============ */
+html[data-style="cartoon"] body.admin-area .btn,
+html[data-style="cartoon"] body.member-area .btn{
+  min-height:40px; border:2px solid var(--yh-ink); border-radius:10px; font-weight:800; letter-spacing:-.005em;
+  background:var(--yh-card); color:var(--yh-ink); box-shadow:2px 2px 0 var(--yh-shadow);
+  transition:transform .12s ease, box-shadow .12s ease, background-color .15s ease, color .15s ease;
+}
+html[data-style="cartoon"] body.admin-area .btn:hover,
+html[data-style="cartoon"] body.member-area .btn:hover{ transform:translate3d(2px,2px,0); box-shadow:0 0 0 var(--yh-shadow); }
+html[data-style="cartoon"] body.admin-area .btn.ghost:hover,
+html[data-style="cartoon"] body.member-area .btn.ghost:hover{ background:var(--yh-sun); color:#0D1B3D; }
+html[data-style="cartoon"] body.admin-area .btn.primary,
+html[data-style="cartoon"] body.member-area .btn.primary,
+html[data-style="cartoon"] body.admin-area .btn.coral,
+html[data-style="cartoon"] body.member-area .btn.coral{ background:var(--yh-tomato); color:#fff; }
+html[data-style="cartoon"] body.admin-area .btn.primary:hover,
+html[data-style="cartoon"] body.member-area .btn.primary:hover,
+html[data-style="cartoon"] body.admin-area .btn.coral:hover,
+html[data-style="cartoon"] body.member-area .btn.coral:hover{ background:var(--yh-tomato); color:#fff; filter:brightness(1.06); }
+html[data-style="cartoon"] body.admin-area .btn.danger,
+html[data-style="cartoon"] body.member-area .btn.danger,
+html[data-style="cartoon"] body.admin-area .btn.is-danger,
+html[data-style="cartoon"] body.member-area .btn.is-danger,
+html[data-style="cartoon"] body.admin-area .is-danger,
+html[data-style="cartoon"] body.member-area .is-danger{ color:var(--yh-red-ink); }
+html[data-style="cartoon"] body.admin-area .btn:disabled,
+html[data-style="cartoon"] body.member-area .btn:disabled,
+html[data-style="cartoon"] body.admin-area .btn[aria-disabled="true"],
+html[data-style="cartoon"] body.member-area .btn[aria-disabled="true"]{ opacity:.55; transform:none; box-shadow:none; }
+html[data-style="cartoon"] body.admin-area .text-link,
+html[data-style="cartoon"] body.member-area .text-link{ color:var(--yh-ink); font-weight:800; text-decoration:none; transition:color .15s ease; }
+html[data-style="cartoon"] body.admin-area .text-link:hover,
+html[data-style="cartoon"] body.member-area .text-link:hover{ color:var(--yh-red-ink); text-decoration:none; }
+html[data-style="cartoon"] body.admin-area a:focus-visible,
+html[data-style="cartoon"] body.member-area a:focus-visible,
+html[data-style="cartoon"] body.admin-area button:focus-visible,
+html[data-style="cartoon"] body.member-area button:focus-visible,
+html[data-style="cartoon"] body.admin-area summary:focus-visible,
+html[data-style="cartoon"] body.member-area summary:focus-visible{ outline:3px solid var(--yh-focus); outline-offset:3px; }
+/* ============ 7. Forms ============ */
+html[data-style="cartoon"] body.admin-area label,
+html[data-style="cartoon"] body.member-area label{ color:var(--yh-ink); font-weight:800; }
+html[data-style="cartoon"] body.admin-area input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+html[data-style="cartoon"] body.member-area input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+html[data-style="cartoon"] body.admin-area select,
+html[data-style="cartoon"] body.member-area select,
+html[data-style="cartoon"] body.admin-area textarea,
+html[data-style="cartoon"] body.member-area textarea{
+  background:var(--yh-card); color:var(--yh-ink); border:2px solid var(--yh-ink); border-radius:10px; box-shadow:none;
+}
+html[data-style="cartoon"] body.admin-area input::placeholder,
+html[data-style="cartoon"] body.member-area input::placeholder,
+html[data-style="cartoon"] body.admin-area textarea::placeholder,
+html[data-style="cartoon"] body.member-area textarea::placeholder{ color:color-mix(in srgb,var(--yh-ink) 55%,transparent); }
+html[data-style="cartoon"] body.admin-area input:focus,
+html[data-style="cartoon"] body.member-area input:focus,
+html[data-style="cartoon"] body.admin-area select:focus,
+html[data-style="cartoon"] body.member-area select:focus,
+html[data-style="cartoon"] body.admin-area textarea:focus,
+html[data-style="cartoon"] body.member-area textarea:focus{ border-color:var(--yh-focus); box-shadow:3px 3px 0 var(--yh-focus); outline:0; }
+html[data-style="cartoon"] body.admin-area input[type="checkbox"],
+html[data-style="cartoon"] body.member-area input[type="checkbox"],
+html[data-style="cartoon"] body.admin-area input[type="radio"],
+html[data-style="cartoon"] body.member-area input[type="radio"]{ accent-color:var(--yh-tomato); width:18px; height:18px; }
+html[data-style="cartoon"] body.admin-area input[type="file"],
+html[data-style="cartoon"] body.member-area input[type="file"]{ color:var(--yh-ink); }
+html[data-style="cartoon"] body.admin-area .field-optional,
+html[data-style="cartoon"] body.member-area .field-optional,
+html[data-style="cartoon"] body.admin-area .help,
+html[data-style="cartoon"] body.member-area .help{ color:var(--yh-ink-soft); }
+/* ============ 8. Tags, chips, notices, empty states ============ */
+html[data-style="cartoon"] body.admin-area .status-chip,
+html[data-style="cartoon"] body.member-area .status-chip,
+html[data-style="cartoon"] body.admin-area .tag,
+html[data-style="cartoon"] body.member-area .tag,
+html[data-style="cartoon"] body.admin-area .pill,
+html[data-style="cartoon"] body.member-area .pill{
+  padding:3px 10px; border:2px solid var(--yh-ink); border-radius:7px; background:var(--yh-sun); color:#0D1B3D; font-weight:800;
+}
+html[data-style="cartoon"] body.admin-area .status-approved,
+html[data-style="cartoon"] body.member-area .status-approved,
+html[data-style="cartoon"] body.admin-area .status-ok,
+html[data-style="cartoon"] body.member-area .status-ok{ background:var(--yh-ok); color:var(--yh-ok-ink); }
+html[data-style="cartoon"] body.admin-area .status-pending,
+html[data-style="cartoon"] body.member-area .status-pending{ background:var(--yh-sun); color:#0D1B3D; }
+html[data-style="cartoon"] body.admin-area .status-rejected,
+html[data-style="cartoon"] body.member-area .status-rejected,
+html[data-style="cartoon"] body.admin-area .status-bad,
+html[data-style="cartoon"] body.member-area .status-bad{ background:var(--yh-mint); color:#8F0B07; }
+html[data-style="cartoon"] body.admin-area .status-draft,
+html[data-style="cartoon"] body.member-area .status-draft{ background:var(--yh-paper-2); color:var(--yh-ink); }
+html[data-style="cartoon"][data-theme="dark"] body.admin-area .status-rejected,
+html[data-style="cartoon"][data-theme="dark"] body.member-area .status-rejected,
+html[data-style="cartoon"][data-theme="dark"] body.admin-area .status-bad,
+html[data-style="cartoon"][data-theme="dark"] body.member-area .status-bad{ color:#4A0B08; }
+html[data-style="cartoon"] body.admin-area .inline-flash,
+html[data-style="cartoon"] body.member-area .inline-flash,
+html[data-style="cartoon"] body.admin-area .portal-notice,
+html[data-style="cartoon"] body.member-area .portal-notice,
+html[data-style="cartoon"] body.admin-area .notice,
+html[data-style="cartoon"] body.member-area .notice{
+  background:var(--yh-sun); color:#0D1B3D; border:2px solid var(--yh-ink); border-radius:12px; box-shadow:3px 3px 0 var(--yh-shadow); font-weight:700;
+}
+html[data-style="cartoon"] body.admin-area .inline-flash.success,
+html[data-style="cartoon"] body.member-area .inline-flash.success{ background:var(--yh-ok); color:var(--yh-ok-ink); }
+html[data-style="cartoon"] body.admin-area .inline-flash.error,
+html[data-style="cartoon"] body.member-area .inline-flash.error,
+html[data-style="cartoon"] body.admin-area .notice-warning,
+html[data-style="cartoon"] body.member-area .notice-warning{ background:var(--yh-mint); color:#6B0906; }
+html[data-style="cartoon"] body.admin-area .inline-flash a,
+html[data-style="cartoon"] body.member-area .inline-flash a,
+html[data-style="cartoon"] body.admin-area .portal-notice a,
+html[data-style="cartoon"] body.member-area .portal-notice a{ color:inherit; font-weight:800; text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:3px; }
+html[data-style="cartoon"] body.admin-area .empty-state,
+html[data-style="cartoon"] body.member-area .empty-state{ background:var(--yh-paper-2); color:var(--yh-ink); border:2px dashed color-mix(in srgb,var(--yh-ink) 55%,transparent); border-radius:14px; }
+html[data-style="cartoon"] body.admin-area .empty-state h3,
+html[data-style="cartoon"] body.member-area .empty-state h3{ color:var(--yh-ink); }
+html[data-style="cartoon"] body.admin-area .empty-icon,
+html[data-style="cartoon"] body.member-area .empty-icon{ border-radius:50%; }
+/* ============ 9. Disclosures, charts, activity, misc ============ */
+html[data-style="cartoon"] body.admin-area summary,
+html[data-style="cartoon"] body.member-area summary{ color:var(--yh-ink); }
+html[data-style="cartoon"] body.admin-area .workspace-optional-action,
+html[data-style="cartoon"] body.member-area .workspace-optional-action,
+html[data-style="cartoon"] body.admin-area .workspace-editor-summary-action,
+html[data-style="cartoon"] body.member-area .workspace-editor-summary-action{
+  border:2px solid var(--yh-ink); border-radius:10px; background:var(--yh-card); color:var(--yh-ink); font-weight:800; box-shadow:2px 2px 0 var(--yh-shadow);
+}
+html[data-style="cartoon"] body.admin-area summary:hover .workspace-optional-action,
+html[data-style="cartoon"] body.member-area summary:hover .workspace-optional-action,
+html[data-style="cartoon"] body.admin-area summary:hover .workspace-editor-summary-action,
+html[data-style="cartoon"] body.member-area summary:hover .workspace-editor-summary-action{ background:var(--yh-sun); color:#0D1B3D; }
+html[data-style="cartoon"] body.admin-area .workspace-editor-summary-icon,
+html[data-style="cartoon"] body.member-area .workspace-editor-summary-icon{ background:var(--yh-tomato); color:#fff; border:2px solid var(--yh-ink); border-radius:11px; }
+html[data-style="cartoon"] body.admin-area .admin-trend-track,
+html[data-style="cartoon"] body.member-area .admin-trend-track{ background:var(--yh-paper-2); border:2px solid var(--yh-ink); border-radius:10px; overflow:hidden; }
+html[data-style="cartoon"] body.admin-area .admin-trend-bar,
+html[data-style="cartoon"] body.member-area .admin-trend-bar{ background:var(--yh-tomato); border-radius:6px 6px 0 0; }
+html[data-style="cartoon"] body.admin-area .admin-trend-bar.is-secondary,
+html[data-style="cartoon"] body.member-area .admin-trend-bar.is-secondary{ background:var(--yh-azure); }
+html[data-style="cartoon"] body.admin-area .admin-trend-value,
+html[data-style="cartoon"] body.member-area .admin-trend-value,
+html[data-style="cartoon"] body.admin-area .admin-trend-month,
+html[data-style="cartoon"] body.member-area .admin-trend-month{ color:var(--yh-ink); font-weight:800; }
+html[data-style="cartoon"] body.admin-area .activity-dot,
+html[data-style="cartoon"] body.member-area .activity-dot{ background:var(--yh-tomato); border:2px solid var(--yh-ink); }
+html[data-style="cartoon"] body.admin-area .attention-row,
+html[data-style="cartoon"] body.member-area .attention-row,
+html[data-style="cartoon"] body.admin-area .activity-row,
+html[data-style="cartoon"] body.member-area .activity-row,
+html[data-style="cartoon"] body.admin-area .account-summary-row,
+html[data-style="cartoon"] body.member-area .account-summary-row{ border-color:color-mix(in srgb,var(--yh-ink) 18%,transparent); }
+html[data-style="cartoon"] body.admin-area .gm-pager a,
+html[data-style="cartoon"] body.member-area .gm-pager a,
+html[data-style="cartoon"] body.admin-area .gm-pager button,
+html[data-style="cartoon"] body.member-area .gm-pager button,
+html[data-style="cartoon"] body.admin-area .gm-btn,
+html[data-style="cartoon"] body.member-area .gm-btn{ border:2px solid var(--yh-ink); border-radius:10px; background:var(--yh-card); color:var(--yh-ink); font-weight:800; }
+html[data-style="cartoon"] body.admin-area .gm-pager .primary,
+html[data-style="cartoon"] body.member-area .gm-pager .primary,
+html[data-style="cartoon"] body.admin-area .gm-btn.primary,
+html[data-style="cartoon"] body.member-area .gm-btn.primary{ background:var(--yh-tomato); color:#fff; }
+html[data-style="cartoon"] body.admin-area .rt-toolbar button,
+html[data-style="cartoon"] body.member-area .rt-toolbar button{ border:2px solid var(--yh-ink); border-radius:8px; background:var(--yh-card); color:var(--yh-ink); font-weight:800; }
+html[data-style="cartoon"] body.admin-area .rt-toolbar button:hover,
+html[data-style="cartoon"] body.member-area .rt-toolbar button:hover{ background:var(--yh-sun); color:#0D1B3D; }
+html[data-style="cartoon"] body.admin-area .page-editor-tabs a,
+html[data-style="cartoon"] body.member-area .page-editor-tabs a,
+html[data-style="cartoon"] body.admin-area .page-editor-tabs button,
+html[data-style="cartoon"] body.member-area .page-editor-tabs button{ border:2px solid var(--yh-ink); border-radius:999px; background:var(--yh-card); color:var(--yh-ink); font-weight:800; }
+html[data-style="cartoon"] body.admin-area .page-editor-tabs .is-active,
+html[data-style="cartoon"] body.member-area .page-editor-tabs .is-active,
+html[data-style="cartoon"] body.admin-area .page-editor-tabs [aria-selected="true"],
+html[data-style="cartoon"] body.member-area .page-editor-tabs [aria-selected="true"]{ background:var(--yh-ink); color:var(--yh-paper); }
+html[data-style="cartoon"] body.admin-area .member-directory-initials,
+html[data-style="cartoon"] body.member-area .member-directory-initials,
+html[data-style="cartoon"] body.admin-area .member-directory-photo,
+html[data-style="cartoon"] body.member-area .member-directory-photo{ border:2px solid var(--yh-ink); background:var(--yh-sun); color:#0D1B3D; }
+html[data-style="cartoon"] body.admin-area .card-media,
+html[data-style="cartoon"] body.member-area .card-media,
+html[data-style="cartoon"] body.admin-area .media-placeholder,
+html[data-style="cartoon"] body.member-area .media-placeholder{ border-bottom:2px solid var(--yh-ink); background:var(--yh-paper-2); }
+html[data-style="cartoon"] body.admin-area .current-admin-label,
+html[data-style="cartoon"] body.member-area .current-admin-label{ background:var(--yh-ok); color:var(--yh-ok-ink); border:2px solid var(--yh-ink); border-radius:7px; font-weight:800; }
+html[data-style="cartoon"] body.admin-area hr,
+html[data-style="cartoon"] body.member-area hr{ border-color:color-mix(in srgb,var(--yh-ink) 25%,transparent); }
+/* ============ 10. Responsive and reduced motion ============ */
+@media (max-width:760px){
+html[data-style="cartoon"] body.admin-area .app-sidebar,
+html[data-style="cartoon"] body.member-area .app-sidebar{ border-right:0; border-bottom:2px solid var(--yh-ink); }
+html[data-style="cartoon"] body.admin-area .admin-welcome,
+html[data-style="cartoon"] body.member-area .admin-welcome,
+html[data-style="cartoon"] body.admin-area .portal-page-heading,
+html[data-style="cartoon"] body.member-area .portal-page-heading,
+html[data-style="cartoon"] body.admin-area .member-dashboard-hero,
+html[data-style="cartoon"] body.member-area .member-dashboard-hero,
+html[data-style="cartoon"] body.admin-area .section-head,
+html[data-style="cartoon"] body.member-area .section-head{ box-shadow:4px 4px 0 var(--yh-shadow); }
+html[data-style="cartoon"] body.admin-area .admin-welcome::after,
+html[data-style="cartoon"] body.member-area .admin-welcome::after,
+html[data-style="cartoon"] body.admin-area .portal-page-heading::after,
+html[data-style="cartoon"] body.member-area .portal-page-heading::after,
+html[data-style="cartoon"] body.admin-area .member-dashboard-hero::after,
+html[data-style="cartoon"] body.member-area .member-dashboard-hero::after{ right:18px; width:30px; height:30px; top:-12px; }
+}
+@media (prefers-reduced-motion:reduce){
+html[data-style="cartoon"] body.admin-area .btn,
+html[data-style="cartoon"] body.member-area .btn,
+html[data-style="cartoon"] body.admin-area .dash-card,
+html[data-style="cartoon"] body.member-area .dash-card,
+html[data-style="cartoon"] body.admin-area .member-quick-link,
+html[data-style="cartoon"] body.member-area .member-quick-link,
+html[data-style="cartoon"] body.admin-area .text-action,
+html[data-style="cartoon"] body.member-area .text-action{ transition:none; }
+html[data-style="cartoon"] body.admin-area .btn:hover,
+html[data-style="cartoon"] body.member-area .btn:hover,
+html[data-style="cartoon"] body.admin-area .dash-card:hover,
+html[data-style="cartoon"] body.member-area .dash-card:hover,
+html[data-style="cartoon"] body.admin-area .member-quick-link:hover,
+html[data-style="cartoon"] body.member-area .member-quick-link:hover,
+html[data-style="cartoon"] body.admin-area .text-action:hover,
+html[data-style="cartoon"] body.member-area .text-action:hover{ transform:none; }
+}
+/* ============ 11. Polish ============ */
+html[data-style="cartoon"] body.admin-area .inline-flash + .admin-welcome,
+html[data-style="cartoon"] body.member-area .inline-flash + .admin-welcome,
+html[data-style="cartoon"] body.admin-area .inline-flash + .portal-page-heading,
+html[data-style="cartoon"] body.member-area .inline-flash + .portal-page-heading,
+html[data-style="cartoon"] body.admin-area .inline-flash + .member-dashboard-hero,
+html[data-style="cartoon"] body.member-area .inline-flash + .member-dashboard-hero,
+html[data-style="cartoon"] body.admin-area .inline-flash + .section-head,
+html[data-style="cartoon"] body.member-area .inline-flash + .section-head{ margin-top:22px; }
+html[data-style="cartoon"] body.admin-area .inline-flash,
+html[data-style="cartoon"] body.member-area .inline-flash{ margin-bottom:12px; }
+html[data-style="cartoon"] body.admin-area .section-head,
+html[data-style="cartoon"] body.member-area .section-head,
+html[data-style="cartoon"] body.admin-area .portal-page-heading,
+html[data-style="cartoon"] body.member-area .portal-page-heading{ box-sizing:border-box; padding:24px 26px; margin-bottom:20px; }
+html[data-style="cartoon"] body.admin-area .section-head .eyebrow,
+html[data-style="cartoon"] body.member-area .section-head .eyebrow,
+html[data-style="cartoon"] body.admin-area .portal-page-heading .eyebrow,
+html[data-style="cartoon"] body.member-area .portal-page-heading .eyebrow{ margin-bottom:10px; }
+/* ============ 12. Contrast safeguards (measured with an automatic scan) ============ */
+html[data-style="cartoon"] body.admin-area .workspace-breadcrumb .workspace-divider,
+html[data-style="cartoon"] body.member-area .workspace-breadcrumb .workspace-divider,
+html[data-style="cartoon"] body.admin-area .workspace-divider,
+html[data-style="cartoon"] body.member-area .workspace-divider{ color:var(--yh-ink-soft) !important; opacity:1; }
+html[data-style="cartoon"] body.admin-area .eyebrow,
+html[data-style="cartoon"] body.member-area .eyebrow,
+html[data-style="cartoon"] body.admin-area .portal-page-heading .eyebrow,
+html[data-style="cartoon"] body.member-area .portal-page-heading .eyebrow,
+html[data-style="cartoon"] body.admin-area .member-dashboard-hero .eyebrow,
+html[data-style="cartoon"] body.member-area .member-dashboard-hero .eyebrow,
+html[data-style="cartoon"] body.admin-area .section-head .eyebrow,
+html[data-style="cartoon"] body.member-area .section-head .eyebrow{ color:#0D1B3D !important; }
+html[data-style="cartoon"] body.admin-area .inline-flash *,
+html[data-style="cartoon"] body.member-area .inline-flash *,
+html[data-style="cartoon"] body.admin-area .portal-notice *,
+html[data-style="cartoon"] body.member-area .portal-notice *,
+html[data-style="cartoon"] body.admin-area .notice *,
+html[data-style="cartoon"] body.member-area .notice *,
+html[data-style="cartoon"] body.admin-area .workspace-list-count *,
+html[data-style="cartoon"] body.member-area .workspace-list-count *,
+html[data-style="cartoon"] body.admin-area .activity-group-badge *,
+html[data-style="cartoon"] body.member-area .activity-group-badge *,
+html[data-style="cartoon"] body.admin-area .status-chip *,
+html[data-style="cartoon"] body.member-area .status-chip *,
+html[data-style="cartoon"] body.admin-area .tag *,
+html[data-style="cartoon"] body.member-area .tag *,
+html[data-style="cartoon"] body.admin-area .pill *,
+html[data-style="cartoon"] body.member-area .pill *{ color:inherit; }
+html[data-style="cartoon"] body.admin-area .workspace-list-count,
+html[data-style="cartoon"] body.member-area .workspace-list-count,
+html[data-style="cartoon"] body.admin-area .activity-group-badge,
+html[data-style="cartoon"] body.member-area .activity-group-badge,
+html[data-style="cartoon"] body.admin-area .tag,
+html[data-style="cartoon"] body.member-area .tag,
+html[data-style="cartoon"] body.admin-area .pill,
+html[data-style="cartoon"] body.member-area .pill{ color:#0D1B3D; }
+html[data-style="cartoon"] body.admin-area .status-chip,
+html[data-style="cartoon"] body.member-area .status-chip,
+html[data-style="cartoon"] body.admin-area .status-pending,
+html[data-style="cartoon"] body.member-area .status-pending{ color:#0D1B3D; }
+html[data-style="cartoon"] body.admin-area .status-approved,
+html[data-style="cartoon"] body.member-area .status-approved,
+html[data-style="cartoon"] body.admin-area .status-ok,
+html[data-style="cartoon"] body.member-area .status-ok{ color:var(--yh-ok-ink); }
+html[data-style="cartoon"] body.admin-area .status-rejected,
+html[data-style="cartoon"] body.member-area .status-rejected,
+html[data-style="cartoon"] body.admin-area .status-bad,
+html[data-style="cartoon"] body.member-area .status-bad{ color:#6B0906; }
+html[data-style="cartoon"] body.admin-area .status-draft,
+html[data-style="cartoon"] body.member-area .status-draft{ color:var(--yh-ink); }
+html[data-style="cartoon"] body.admin-area .inline-flash,
+html[data-style="cartoon"] body.member-area .inline-flash,
+html[data-style="cartoon"] body.admin-area .portal-notice,
+html[data-style="cartoon"] body.member-area .portal-notice,
+html[data-style="cartoon"] body.admin-area .notice,
+html[data-style="cartoon"] body.member-area .notice{ color:#0D1B3D; }
+html[data-style="cartoon"] body.admin-area .inline-flash.success,
+html[data-style="cartoon"] body.member-area .inline-flash.success{ color:var(--yh-ok-ink); }
+html[data-style="cartoon"] body.admin-area .inline-flash.error,
+html[data-style="cartoon"] body.member-area .inline-flash.error,
+html[data-style="cartoon"] body.admin-area .notice-warning,
+html[data-style="cartoon"] body.member-area .notice-warning{ color:#6B0906; }
+html[data-style="cartoon"] body.admin-area .current-admin-label,
+html[data-style="cartoon"] body.member-area .current-admin-label{ color:var(--yh-ok-ink); }
+html[data-style="cartoon"] body.admin-area code,
+html[data-style="cartoon"] body.member-area code{ color:inherit; background:color-mix(in srgb,currentColor 10%,transparent); border-radius:5px; padding:1px 5px; }
+html[data-style="cartoon"] body.admin-area b,
+html[data-style="cartoon"] body.member-area b,
+html[data-style="cartoon"] body.admin-area .mini-action b,
+html[data-style="cartoon"] body.member-area .mini-action b,
+html[data-style="cartoon"] body.admin-area .text-link b,
+html[data-style="cartoon"] body.member-area .text-link b,
+html[data-style="cartoon"] body.admin-area .metric-foot b,
+html[data-style="cartoon"] body.member-area .metric-foot b{ color:inherit; }
+html[data-style="cartoon"] body.admin-area .content-stats strong,
+html[data-style="cartoon"] body.member-area .content-stats strong,
+html[data-style="cartoon"] body.admin-area .content-stats span,
+html[data-style="cartoon"] body.member-area .content-stats span,
+html[data-style="cartoon"] body.admin-area .content-stats small,
+html[data-style="cartoon"] body.member-area .content-stats small{ color:var(--yh-ink); }
+html[data-style="cartoon"] body.admin-area .media-placeholder,
+html[data-style="cartoon"] body.member-area .media-placeholder{ background:var(--yh-sidebar); color:#F4F1EA; }
+html[data-style="cartoon"] body.admin-area .media-placeholder span,
+html[data-style="cartoon"] body.member-area .media-placeholder span,
+html[data-style="cartoon"] body.admin-area .media-placeholder i,
+html[data-style="cartoon"] body.member-area .media-placeholder i,
+html[data-style="cartoon"] body.admin-area .media-placeholder small,
+html[data-style="cartoon"] body.member-area .media-placeholder small{ color:#F4F1EA; }
+html[data-style="cartoon"] body.admin-area .media-placeholder,
+html[data-style="cartoon"] body.member-area .media-placeholder{ background:var(--yh-sidebar) !important; background-image:none !important; }
+html[data-style="cartoon"] body.admin-area .media-placeholder *,
+html[data-style="cartoon"] body.member-area .media-placeholder *{ color:#F4F1EA !important; }
+html[data-style="cartoon"] body.admin-area .content-stats .content-stat-icon,
+html[data-style="cartoon"] body.member-area .content-stats .content-stat-icon,
+html[data-style="cartoon"] body.admin-area .content-stat-icon,
+html[data-style="cartoon"] body.member-area .content-stat-icon{ background:var(--yh-sun); color:#0D1B3D; }
+html[data-style="cartoon"] body.admin-area .media-placeholder span,
+html[data-style="cartoon"] body.member-area .media-placeholder span{ background:rgba(244,241,234,.14) !important; border:2px solid rgba(244,241,234,.5); border-radius:8px; }

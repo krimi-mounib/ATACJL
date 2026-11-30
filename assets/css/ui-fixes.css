@@ -1,0 +1,15 @@
+/* ATACJL V18.10.6 — targeted UI regression fixes. */
+
+/* Keep the home invitation action readable in both visual styles and colour modes. */
+body.public-area.home-editorial .journal-invitation-panel .journal-invitation-actions > .journal-button-coral {
+  box-sizing: border-box;
+  background: #FFFFFF !important;
+  color: #0D1B3D !important;
+  border: 2px solid #0D1B3D !important;
+  text-shadow: none !important;
+  font-weight: 850;
+}
+body.public-area.home-editorial .journal-invitation-panel .journal-invitation-actions > .journal-button-coral:hover {
+  background: #F1F5FF !important;
+  color: #0D1B3D !important;
+}
